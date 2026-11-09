@@ -1058,7 +1058,13 @@ func New() *FunctionGenerator {
 			},
 			Args:   2,
 			IsPure: true,
-		}.SetDescription("dx", "dy", "Returns the arc tangent of dy/dx, using the signs of the two to determine the quadrant of the return value."))
+		}.SetDescription("dx", "dy", "Returns the arc tangent of dy/dx, using the signs of the two to determine the quadrant of the return value.")).
+		AddStaticFunction("sinh", simpleOnlyFloatFunc("sinh", func(x float64) float64 { return math.Sinh(x) })).
+		AddStaticFunction("cosh", simpleOnlyFloatFunc("cosh", func(x float64) float64 { return math.Cosh(x) })).
+		AddStaticFunction("tanh", simpleOnlyFloatFunc("tanh", func(x float64) float64 { return math.Tanh(x) })).
+		AddStaticFunction("asinh", simpleOnlyFloatFunc("sinh", func(x float64) float64 { return math.Asinh(x) })).
+		AddStaticFunction("acosh", simpleOnlyFloatFuncCheck("acosh", func(arg float64) bool { return arg >= 1 }, func(x float64) float64 { return math.Acosh(x) })).
+		AddStaticFunction("atanh", simpleOnlyFloatFuncCheck("atanh", func(arg float64) bool { return arg >= -1 && arg <= 1 }, func(x float64) float64 { return math.Atanh(x) }))
 	f.RegisterMethods(ListTypeId, createListMethods(f))
 	f.RegisterMethods(MapTypeId, createMapMethods())
 	f.RegisterMethods(StringTypeId, createStringMethods())
