@@ -45,6 +45,8 @@ func TestList(t *testing.T) {
 		{exp: "[1,3,2,4].orderLess((a,b)->a>b)", res: NewList(Int(4), Int(3), Int(2), Int(1))},
 		{exp: "[1,3,2,4].order(n->n)", res: NewList(Int(1), Int(2), Int(3), Int(4))},
 		{exp: "[1,3,2,4].orderRev(n->n)", res: NewList(Int(4), Int(3), Int(2), Int(1))},
+		{exp: "numbers(3)", res: NewList(Int(0), Int(1), Int(2))},
+		{exp: "numbers(2,4)", res: NewList(Int(2), Int(3), Int(4))},
 		// Prefix Sum
 		{exp: "[1,2,3,4,4].iir(i->i,(i,l)->i+l)", res: NewList(Int(1), Int(3), Int(6), Int(10), Int(14))},
 		// Fibonacci Sequence

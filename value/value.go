@@ -1009,18 +1009,27 @@ func New() *FunctionGenerator {
 		}.SetDescription("name", "func(p) float", "func(p) float", "tau", "Returns a low pass filter creating signal [name].")).
 		AddStaticFunction("numbers", funcGen.Function[Value]{
 			Func: func(st funcGen.Stack[Value], cs []Value) (Value, error) {
-				v := st.Get(0)
-				if size, ok := v.(Int); ok {
+				if size, ok := st.Get(0).(Int); ok {
+					start := 0
+					if st.Size() > 1 {
+						if val2, ok := st.Get(1).(Int); ok {
+							start = int(size)
+							size = val2 - size + 1
+						} else {
+							return nil, fmt.Errorf("numbers requires two int value")
+						}
+					}
 					return NewListFromSizedIterable(
 						func(st funcGen.Stack[Value]) iterator.Producer[Value] {
-							return iterator.Generate[Value](int(size), func(i int) (Value, error) { return Int(i), nil })
+							return iterator.Generate[Value](int(size), func(i int) (Value, error) { return Int(i + start), nil })
 						}, int(size)), nil
 				}
 				return nil, fmt.Errorf("numbers requires an int value")
 			},
-			Args:   1,
+			Args:   2,
 			IsPure: true,
-		}.SetDescription("n", "Returns a list with n integer values, starting with 0.")).
+		}.SetDescription("from", "to", "Returns a list with integer values beginning with 'from' and ending with 'to'. "+
+			"If only on value is given, the given number of values are created beginning with 0.").VarArgs(1, 2)).
 		AddStaticFunction("goto", funcGen.Function[Value]{
 			Func: func(st funcGen.Stack[Value], cs []Value) (Value, error) {
 				v := st.Get(0)
