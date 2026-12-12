@@ -1019,6 +1019,9 @@ func New() *FunctionGenerator {
 							return nil, fmt.Errorf("numbers requires two int value")
 						}
 					}
+					if size < 0 {
+						return nil, fmt.Errorf("negative number of int values to be created by numbers()")
+					}
 					return NewListFromSizedIterable(
 						func(st funcGen.Stack[Value]) iterator.Producer[Value] {
 							return iterator.Generate[Value](int(size), func(i int) (Value, error) { return Int(i + start), nil })
