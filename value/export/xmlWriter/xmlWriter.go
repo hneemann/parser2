@@ -76,7 +76,7 @@ func (w *XMLWriter) Attr(key, value string) *XMLWriter {
 		w.b.WriteString(" ")
 		w.b.WriteString(key)
 		w.b.WriteString("=\"")
-		w.writeEsc(value)
+		w.writeEscAttr(value)
 		w.b.WriteString("\"")
 	} else {
 		log.Print("tag is not open")
@@ -130,7 +130,7 @@ func (w *XMLWriter) write(s string) {
 func (w *XMLWriter) Write(s string) *XMLWriter {
 	w.checkOpenTag()
 	w.checkIndent()
-	w.writeEsc(s)
+	w.writeEscText(s)
 	return w
 }
 
@@ -143,11 +143,24 @@ func (w *XMLWriter) WriteHTML(s template.HTML) *XMLWriter {
 	return w
 }
 
-func (w *XMLWriter) writeEsc(s string) {
+func (w *XMLWriter) writeEscText(s string) {
 	for _, r := range s {
 		switch r {
-		case '\'':
-			w.b.WriteString("&apos;")
+		case '<':
+			w.b.WriteString("&lt;")
+		case '>':
+			w.b.WriteString("&gt;")
+		case '&':
+			w.b.WriteString("&amp;")
+		default:
+			w.b.WriteRune(r)
+		}
+	}
+}
+
+func (w *XMLWriter) writeEscAttr(s string) {
+	for _, r := range s {
+		switch r {
 		case '"':
 			w.b.WriteString("&quot;")
 		case '<':
